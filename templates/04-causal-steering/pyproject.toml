@@ -1,0 +1,9 @@
+[project]
+name = "causal-steering"
+version = "0.1.0"
+description = "Hello-world: one hypothesis, one MLP ablation, on gpt2-small"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "transformer-lens>=3.5.1",
+]
