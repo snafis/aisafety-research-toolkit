@@ -1,0 +1,14 @@
+[project]
+name = "mech-guided-finetuning"
+version = "0.1.0"
+description = "Hello-world: SAE-discovered feature guides a fine-tuning objective on gpt2"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "accelerate>=1.14.0",
+    "datasets>=5.0.0",
+    "peft>=0.19.1",
+    "sae-lens>=6.46.1",
+    "transformer-lens>=3.5.1",
+    "trl>=1.9.0",
+]
