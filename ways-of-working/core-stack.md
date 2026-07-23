@@ -1,12 +1,12 @@
 # core-stack.md — shared tooling
 
-Six tools show up in every scenario in this folder. They're documented once here; each `0X-<name>.md` doc links back to this file instead of redescribing them, and only lists what's new or specific to that scenario.
+Six tools show up in every scenario in this folder, including Scenario 00. They're documented once here; each `0X-<name>.md` doc links back to this file instead of redescribing them, and only lists what's new or specific to that scenario.
 
 **Version policy:** no package is pinned to a version number here. Install with `uv add <package>` and let `uv.lock` track the resolved version — a number written into this file goes stale within weeks.
 
 ## Hugging Face Hub
 
-**What it's for:** the primary source for open-weight models and datasets used across all seven scenarios. The `hf` CLI handles authenticated downloads, including gated models (e.g. Llama, Gemma) that need a license acceptance on your HF account first. `hf_transfer` speeds up large downloads (full checkpoints, activation datasets) over a fast connection.
+**What it's for:** the primary source for open-weight models and datasets used across all eight scenarios. The `hf` CLI handles authenticated downloads, including gated models (e.g. Llama, Gemma) that need a license acceptance on your HF account first. `hf_transfer` speeds up large downloads (full checkpoints, activation datasets) over a fast connection.
 
 **Install / auth:**
 ```bash
@@ -15,7 +15,7 @@ hf auth login   # paste a token with read access to any gated models you need
 export HF_HUB_ENABLE_HF_TRANSFER=1
 ```
 
-**Referenced by:** all 7 scenarios.
+**Referenced by:** all 8 scenarios.
 
 ## Git / GitHub
 
@@ -23,7 +23,7 @@ export HF_HUB_ENABLE_HF_TRANSFER=1
 
 **Install / auth:** Git ships with macOS and most cloud GPU images. `gh auth login` if you want the GitHub CLI for PRs/issues from either machine.
 
-**Referenced by:** all 7 scenarios.
+**Referenced by:** all 8 scenarios.
 
 ## uv
 
@@ -34,7 +34,7 @@ export HF_HUB_ENABLE_HF_TRANSFER=1
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-**Referenced by:** all 7 scenarios.
+**Referenced by:** all 8 scenarios.
 
 ## Cursor (local) / VS Code Remote-SSH (cloud GPU)
 
@@ -42,11 +42,11 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 **Install / auth:** install Cursor normally; in VS Code add the "Remote - SSH" extension, then add your cloud instance to `~/.ssh/config` so "Connect to Host" finds it.
 
-**Referenced by:** all 7 scenarios — lightly for Scenarios 1–2 (mostly local or API-bound), more heavily from Scenario 3 onward once a cloud GPU is in the loop.
+**Referenced by:** all 8 scenarios — lightly for Scenarios 0–2 (mostly local or API-bound), more heavily from Scenario 3 onward once a cloud GPU is in the loop.
 
 ## llama.cpp / Ollama
 
-**What it's for:** local inference on quantized (GGUF) models, running on the dev machine's CPU or Apple Silicon Metal backend — no cloud dependency. Two uses: smoke-test a prompt, eval, or pipeline shape before spending money on a cloud GPU, and run a fine-tuned LoRA adapter's merged weights locally once training is done. Neither tool exposes raw activations — for anything that needs to read or hook internals (Scenarios 3–5, 7), use Transformers/TransformerLens/nnsight instead.
+**What it's for:** local inference on quantized (GGUF) models, running on the dev machine's CPU or Apple Silicon Metal backend — no cloud dependency. Three uses: an active comparison target in Scenario 00's model vibe-check, a pre-flight smoke-test of a prompt/eval/pipeline shape before spending money on a cloud GPU, and running a fine-tuned LoRA adapter's merged weights locally once training is done. Neither tool exposes raw activations — for anything that needs to read or hook internals (Scenarios 3–5, 7), use Transformers/TransformerLens/nnsight instead.
 
 **Install / auth:**
 ```bash
@@ -54,7 +54,7 @@ brew install ollama   # or build llama.cpp from source for more control over qua
 ollama pull <model>
 ```
 
-**Referenced by:** all 7 scenarios for pre-flight smoke-testing; Scenarios 6–7 specifically for validating a fine-tuned model locally after the cloud training run.
+**Referenced by:** all 8 scenarios — actively in Scenario 00's vibe-check, for pre-flight smoke-testing from Scenario 01 onward, and specifically in Scenarios 6–7 for validating a fine-tuned model locally after the cloud training run.
 
 ## Weights & Biases
 

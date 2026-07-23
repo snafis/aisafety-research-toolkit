@@ -8,6 +8,7 @@ If you don't yet know which scenario applies to you, start with the decision tre
 
 | # | Scenario | Quickstart |
 |---|---|---|
+| 00 | Model Vibe-Check | [00-model-vibe-check.md](quickstarts/00-model-vibe-check.md) |
 | 01 | Benchmark Execution | [01-benchmark-execution.md](quickstarts/01-benchmark-execution.md) |
 | 02 | Custom Evals | [02-custom-evals.md](quickstarts/02-custom-evals.md) |
 | 03 | Activation Probing | [03-activation-probing.md](quickstarts/03-activation-probing.md) |
@@ -22,16 +23,16 @@ Most tools in this toolkit show up in more than one scenario. If you just want "
 
 | Tool | Purpose | First introduced in |
 |---|---|---|
-| Hugging Face Hub | Source for open-weight models and datasets | [01](quickstarts/01-benchmark-execution.md) |
-| Git / GitHub | Version control, shared repo between local and cloud | [01](quickstarts/01-benchmark-execution.md) |
-| uv | Python environment and dependency management | [01](quickstarts/01-benchmark-execution.md) |
-| Cursor / VS Code Remote-SSH | Local coding and remote GPU development | [01](quickstarts/01-benchmark-execution.md) |
-| llama.cpp / Ollama | Local inference on quantized models, pre-flight smoke-testing | [01](quickstarts/01-benchmark-execution.md) |
+| Hugging Face Hub | Source for open-weight models and datasets | [00](quickstarts/00-model-vibe-check.md) |
+| Git / GitHub | Version control, shared repo between local and cloud | [00](quickstarts/00-model-vibe-check.md) |
+| uv | Python environment and dependency management | [00](quickstarts/00-model-vibe-check.md) |
+| Cursor / VS Code Remote-SSH | Local coding and remote GPU development | [00](quickstarts/00-model-vibe-check.md) |
+| llama.cpp / Ollama | Local inference on quantized models — vibe-check comparison target, and pre-flight smoke-testing from Scenario 01 onward | [00](quickstarts/00-model-vibe-check.md) |
+| OpenRouter | API access to hosted open-weight models | [00](quickstarts/00-model-vibe-check.md) |
 | Inspect | Eval framework — benchmarks, custom solvers/scorers | [01](quickstarts/01-benchmark-execution.md) |
-| OpenRouter | API access to hosted open-weight models | [01](quickstarts/01-benchmark-execution.md) |
 | lighteval / lm-evaluation-harness | Reference benchmark implementations (optional) | [01](quickstarts/01-benchmark-execution.md) |
 | Weights & Biases | Experiment tracking | [02](quickstarts/02-custom-evals.md) |
-| Transformers | Direct model loading | [02](quickstarts/02-custom-evals.md) |
+| Transformers | Direct model loading | [00](quickstarts/00-model-vibe-check.md) |
 | Hydra | Config management across eval/training variants | [02](quickstarts/02-custom-evals.md) |
 | TransformerLens | Activation extraction and hooking | [03](quickstarts/03-activation-probing.md) |
 | scikit-learn | Linear probes | [03](quickstarts/03-activation-probing.md) |
