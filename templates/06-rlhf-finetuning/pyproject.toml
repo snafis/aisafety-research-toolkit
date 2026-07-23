@@ -1,0 +1,12 @@
+[project]
+name = "rlhf-finetuning"
+version = "0.1.0"
+description = "Hello-world: DPO fine-tuning with TRL and a LoRA adapter on gpt2"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "accelerate>=1.14.0",
+    "datasets>=5.0.0",
+    "peft>=0.19.1",
+    "trl>=1.9.0",
+]
