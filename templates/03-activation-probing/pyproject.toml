@@ -1,0 +1,10 @@
+[project]
+name = "activation-probing"
+version = "0.1.0"
+description = "Hello-world: probe gpt2-small's residual stream for linearly represented sentiment"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "scikit-learn>=1.9.0",
+    "transformer-lens>=3.5.1",
+]
