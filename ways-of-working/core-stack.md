@@ -92,3 +92,23 @@ Mac (local, again)
 ```
 
 The expensive step — training — is isolated to a short, metered cloud session. Iteration, debugging, and inference on the result all happen locally at no marginal cost. `06-rlhf-finetuning.md` and `07-mech-guided-finetuning.md` link back to this section rather than re-explain it; default to vast.ai for the training leg when cost matters more than guaranteed availability, Lambda Labs when reliability matters more (see `research/tech-stack.md` §1.1a and §1.7 for the full comparison).
+
+**Automating this loop:** the cloud-GPU step above is manual by default — SSH in, run, download, tear down — which is fine for an occasional run but adds friction once you're iterating on cloud training often enough (typical for Scenarios 5–7). [SkyPilot](https://github.com/skypilot-org/skypilot) (see `research/tooling-directory.md`) automates the same steps from one YAML task: provision → sync your code → run → stream logs back → tear down, across vast.ai, RunPod, or Lambda Cloud without a separate script per provider.
+
+```bash
+uv add "skypilot[vast]"
+sky launch task.yaml   # provisions, runs, streams logs
+sky down my-cluster    # tears the instance down when done
+```
+
+```yaml
+# task.yaml — minimal example targeting vast.ai
+resources:
+  infra: vast
+  accelerators: V100:1
+workdir: .
+setup: uv sync
+run: uv run python train.py
+```
+
+This is optional — the manual loop above needs no extra dependency and is the right default for a one-off run. Reach for SkyPilot once running this loop often enough that automating it pays for itself. Note it doesn't overlap with Hydra or W&B: Hydra (see the tech-stack tables in Scenarios 02, 03, 05, 06) composes *what* an experiment's parameters are, SkyPilot decides *where* it runs, W&B (above) records *what happened* once it's running — adding SkyPilot doesn't reduce the case for either.

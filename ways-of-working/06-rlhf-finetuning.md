@@ -23,8 +23,8 @@ Beyond the shared tools in `core-stack.md`:
 | **Accelerate** | Multi-GPU / mixed-precision training | Needed once you're past a single GPU. |
 | **bitsandbytes** | Quantized training | 8-bit/4-bit training on consumer or mid-tier GPUs. |
 | **Inspect** | Pre/post safety eval | Same eval framework as Scenarios 1–2, run on the fine-tuned model and compared against the baseline. |
-| **DVC** | Version checkpoints | |
-| **Hydra** | Config management across hyperparameter variants | |
+| **DVC** | Version checkpoints and LoRA adapters | Training is expensive enough, and checkpoints large enough, that losing one is a real setback — same rationale as Scenario 05. |
+| **Hydra** | Config management across hyperparameter variants | LoRA rank, learning rate, DPO beta, and other fine-tuning-specific hyperparameters across variants — same pattern as Scenarios 02/03/05. |
 
 ## Architecture diagram
 

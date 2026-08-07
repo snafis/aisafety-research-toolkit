@@ -1,6 +1,6 @@
 # GitHub Projects & Tooling Directory
 
-Curated, spot-checked catalog of open-source tooling for AI safety research, organized by domain. Every repo below was verified against the GitHub API on 2026-07-22 (stars, last-push date, archived status) — figures are current as of that check, not aspirational. For which tool to use in which workflow, see `ways-of-working/`; for a runnable example, see `templates/`.
+Curated, spot-checked catalog of open-source tooling for AI safety research, organized by domain. Every repo below was verified against the GitHub API on 2026-07-22 (stars, last-push date, archived status) — figures are current as of that check, not aspirational, with one exception: SkyPilot was added and verified 2026-07-23. For which tool to use in which workflow, see `ways-of-working/`; for a runnable example, see `templates/`.
 
 ---
 
@@ -134,6 +134,16 @@ Wraps llama.cpp with a `pull`/`run` CLI and an OpenAI-compatible local server. L
 **Stars:** ~200 · **Status:** Active
 
 Spot-priced GPU marketplace, generally the cheapest on-demand option of the three covered here (vast.ai, RunPod, Lambda Labs — see `tech-stack.md` §1.7), at the cost of more variable availability and less consistent hardware than a dedicated provider. Good default for short, cheap training runs where price matters more than guaranteed uptime.
+
+### SkyPilot
+**Repository:** https://github.com/skypilot-org/skypilot
+**Stars:** ~10,500 · **License:** Apache-2.0 · **Status:** Active
+
+Multi-cloud GPU orchestration: one YAML task describes hardware, setup, and run commands; SkyPilot picks a provider, provisions, syncs your code, streams logs back, and tears the instance down when finished. Sits on top of the providers already listed above rather than replacing them — supports vast.ai, RunPod, and Lambda Cloud alongside the major clouds. Vast is specifically a "community"-maintained backend per SkyPilot's own docs (thinner support than the first-party clouds, still officially documented and installable). Optional: automates the manual SSH loop described in `ways-of-working/core-stack.md`, worth it once iterating on cloud training often enough (Scenarios 05–07) that the manual cycle adds friction. For a worked example wiring this together with Hydra-style configs and W&B, see `research/starter-templates.md`.
+
+```bash
+uv add "skypilot[vast]"   # or [runpod], [lambda] — install the extra(s) for your provider(s)
+```
 
 ---
 

@@ -51,7 +51,7 @@ Mac (local, again)
 └─ No further cost until the next training iteration
 ```
 
-**Why this matters for cost control:** the expensive step (training) is isolated to a short, metered cloud session, while iteration, debugging, and inference on the result all happen locally at no marginal cost. This is the pattern to default to for Scenarios 6–7 in `ways-of-working/`, and it's why those templates should produce small artifacts (LoRA adapters, not full merged checkpoints) that are cheap to pull back down to a laptop.
+**Why this matters for cost control:** the expensive step (training) is isolated to a short, metered cloud session, while iteration, debugging, and inference on the result all happen locally at no marginal cost. This is the pattern to default to for Scenarios 6–7 in `ways-of-working/`, and it's why those templates should produce small artifacts (LoRA adapters, not full merged checkpoints) that are cheap to pull back down to a laptop. The cloud-GPU step here is described manually (SSH in, run, download, tear down); see `ways-of-working/core-stack.md`'s version of this loop for an optional SkyPilot automation of that step.
 
 **vast.ai** as a cloud GPU option: a spot-priced GPU marketplace, generally the cheapest of the on-demand options (cheaper than Lambda Labs, comparable to or below RunPod depending on availability) — a reasonable default for the training leg of this loop when cost matters more than guaranteed availability. Lambda Labs trades some of that price for more consistent uptime; RunPod sits between the two. See §1.7 below.
 
@@ -141,8 +141,9 @@ This section previously named TRLX (`CarperAI/trlx`) as the primary RLHF framewo
 | **Lambda Labs / RunPod / vast.ai** | On-demand GPU rental | Persistent SSH-accessible boxes. vast.ai is generally the cheapest (spot marketplace, variable availability); RunPod is a middle ground (spot/community pricing); Lambda Labs costs more but is the most reliable/consistent — necessary for interactive interpretability work where you keep a model resident across a session |
 | **Persistent volume storage** | Model and data storage | Mount across cloud instances; use for HF model cache and checkpoints |
 | **Docker** | Containerization | Reproducible environments across machines |
+| **SkyPilot** (optional) | Multi-cloud GPU orchestration | Automates the provision/sync/run/teardown cycle for the Lambda/RunPod/vast.ai row above from one YAML task, instead of a manual SSH session per run — see `research/tooling-directory.md` and `ways-of-working/core-stack.md` |
 
-**Selection:** HF Jobs/Modal for inference-heavy batch evals (spin up, run, tear down); Lambda/RunPod/vast.ai for interactive mechanistic interp or training work that needs a persistent session — pick vast.ai by default for short, cheap training runs (see §1.1a), Lambda when reliability matters more than price.
+**Selection:** HF Jobs/Modal for inference-heavy batch evals (spin up, run, tear down); Lambda/RunPod/vast.ai for interactive mechanistic interp or training work that needs a persistent session — pick vast.ai by default for short, cheap training runs (see §1.1a), Lambda when reliability matters more than price. Reach for SkyPilot on top of whichever provider once you're running that loop often enough that automating the manual SSH step pays for itself.
 
 ---
 

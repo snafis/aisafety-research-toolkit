@@ -1,6 +1,6 @@
 # AI Safety Research Starter Repositories
 
-Full project starters to fork/clone as a foundation, rather than individual libraries (those are in `research/tooling-directory.md`). Statuses re-verified against the GitHub API on 2026-07-22.
+Full project starters to fork/clone as a foundation, rather than individual libraries (those are in `research/tooling-directory.md`). Statuses re-verified against the GitHub API on 2026-07-22, with one exception: jr-brown/research-scaffold was added and verified 2026-07-23.
 
 ---
 
@@ -66,6 +66,12 @@ Less a template to fork, more a pointer to other templates and papers: Transform
 
 A comprehensive, hands-on 12-experiment portfolio project covering behavioral alignment testing, jailbreak evaluation, multimodal safety, and induction-head analysis with TransformerLens. Not meant to be forked directly — study the code structure and methodology, then adapt for your own project. See `research/tooling-directory.md` for a note on how to weigh its popularity (it's a solo project, small star count) against the genuine quality of its worked examples.
 
+### jr-brown/research-scaffold (worked example)
+**Repository:** https://github.com/jr-brown/research-scaffold
+**Status:** Active
+
+A personal YAML-driven experiment runner wiring together three tools this toolkit documents separately: config composition/grid search (in the spirit of Hydra), W&B sweep launching, and SkyPilot remote execution (provision a cloud GPU, sync code, pin to a git commit, stream logs back, auto-teardown). Its example `sky_config.yaml` targets vast.ai (`infra: vast`), the same default provider this toolkit recommends for short, cheap training runs. Not meant to be forked directly — small, solo project (see `research/tooling-directory.md`'s SkyPilot entry for the star count) — but a genuine worked example of the provision → run → sync → teardown loop `ways-of-working/core-stack.md` otherwise describes only in prose.
+
 ---
 
 ## Tier 3: Supporting Infrastructure
@@ -90,6 +96,7 @@ pip install git+https://github.com/safety-research/safety-tooling.git
 | **evals_template** | LLM evaluation only | 10 min | Stale since Jul 2024; Hydra-based, batteries-included |
 | **interpretability-starter** | Mechanistic interp | N/A | Stale since Jul 2023; resource guide, not a template |
 | **cjackett/ai-safety** | Integrated workflows | Study mode | Reference implementation, not meant to be forked |
+| **jr-brown/research-scaffold** | Config + remote-exec pattern | Study mode | Small/solo; worked example of Hydra-style configs + SkyPilot + W&B wired together |
 | **safety-tooling** | Core infrastructure | N/A | Used by safety-examples; shared inference/caching layer |
 
 ## Decision tree
@@ -107,6 +114,7 @@ Are you starting a new project?
 └─ No (learning/exploring)
    ├─ Interested in mechanistic interp?      → interpretability-starter's links, or ARENA tutorials directly
    ├─ Want a complete workflow example?      → cjackett/ai-safety (study, don't fork)
+   ├─ Want config + SkyPilot remote-exec wired together? → jr-brown/research-scaffold (study, don't fork)
    └─ Building on existing research code?    → add safety-tooling as a submodule
 ```
 
